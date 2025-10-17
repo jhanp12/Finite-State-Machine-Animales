@@ -1,0 +1,459 @@
+[gd_scene load_steps=51 format=3 uid="uid://c0dqn5s12d1ho"]
+
+[ext_resource type="Script" uid="uid://c32tli757ahee" path="res://Sprites/Animales/Pasivos/Zorro/zorro.gd" id="1_avi40"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="1_kthyf"]
+[ext_resource type="Script" uid="uid://dvh5l8iybbeeu" path="res://inventory/inventory_data.gd" id="2_0dnjm"]
+[ext_resource type="Texture2D" uid="uid://dxn56whrmq1kb" path="res://Sprites/Animales/Pasivos/Pollo/PolloDead.png" id="2_i1hgs"]
+[ext_resource type="Script" uid="uid://dyxvt8yarxaff" path="res://addons/health_hitbox_hurtbox/3d/hurt_box_3d/hurt_box_3d.gd" id="3_5cord"]
+[ext_resource type="Script" uid="uid://bcxaewo6re8ka" path="res://addons/extras_sprites/scripts/sprite_3D_billboard.gd" id="3_m2hq6"]
+[ext_resource type="Script" uid="uid://c5f4l7s7u0wcl" path="res://inventory/slot_data.gd" id="3_s6yqa"]
+[ext_resource type="Script" uid="uid://dyafp7t77uhdq" path="res://addons/extras_sprites/scripts/animatio_data.gd" id="4_avi40"]
+[ext_resource type="Resource" uid="uid://cn3rgs8r23x50" path="res://item/items/Botella de Hongos Rojos.tres" id="4_os6vi"]
+[ext_resource type="Resource" uid="uid://bpoa6vbis2opg" path="res://item/items/Hueso.tres" id="5_3ts74"]
+[ext_resource type="Texture2D" uid="uid://b3ss2o4rxfgrj" path="res://Sprites/Animales/Pasivos/Pollo/PolloIdle-Redox.png" id="5_nr8sx"]
+[ext_resource type="Texture2D" uid="uid://cxmu5gleo6t0v" path="res://Sprites/Animales/Pasivos/Pollo/PolloWalk-Redox.png" id="6_ldex1"]
+[ext_resource type="Texture2D" uid="uid://bfo30vcusmm85" path="res://Sprites/Animales/Pasivos/Pollo/PolloRest.png" id="7_20yls"]
+[ext_resource type="Texture2D" uid="uid://cxmsve2ojw7u6" path="res://Sprites/Animales/Pasivos/Pollo/PolloEat.png" id="8_kodb0"]
+[ext_resource type="Texture2D" uid="uid://bd2tot08jmgc0" path="res://Sprites/Animales/Pasivos/Pollo/PolloFlee.png" id="9_gvxel"]
+[ext_resource type="Texture2D" uid="uid://drykw43qmt58i" path="res://Sprites/Animales/Pasivos/Pollo/PolloExplorar.png" id="10_de0u5"]
+[ext_resource type="Script" uid="uid://5a2dtlgn6dl4" path="res://script/state_machine.gd" id="11_m2hq6"]
+[ext_resource type="Script" uid="uid://br8fl4t6jj5k0" path="res://Sprites/Animales/Pasivos/Zorro/idle.gd" id="13_nr8sx"]
+[ext_resource type="Script" uid="uid://cdfmkxb27pcrk" path="res://Sprites/Animales/Pasivos/Zorro/explore.gd" id="15_20yls"]
+[ext_resource type="Script" uid="uid://rttqg2daw2mo" path="res://Sprites/Animales/Pasivos/Zorro/eat.gd" id="16_kodb0"]
+[ext_resource type="PackedScene" uid="uid://c7fkxanrckjyf" path="res://Interactable/lootable_corpse.tscn" id="17_2msxx"]
+[ext_resource type="Script" uid="uid://b8vnq3h4du0mv" path="res://Sprites/Animales/Pasivos/Zorro/jump.gd" id="17_gvxel"]
+[ext_resource type="Script" uid="uid://bia3rl5jemgig" path="res://Sprites/Animales/Pasivos/Zorro/rest.gd" id="18_de0u5"]
+[ext_resource type="Script" uid="uid://dl46g2gg100af" path="res://addons/health_hitbox_hurtbox/3d/hit_box_3d/hit_box_3d.gd" id="18_g8aak"]
+[ext_resource type="Script" uid="uid://pt4idkfurs1x" path="res://Sprites/Animales/Pasivos/Zorro/flee.gd" id="19_de0u5"]
+[ext_resource type="Script" uid="uid://dvyksnefitahc" path="res://experimental/StateDeath.gd" id="24_s6yqa"]
+[ext_resource type="Script" uid="uid://c0mu70m0f3688" path="res://Sprites/Animales/Pasivos/Zorro/chase.gd" id="27_lv25d"]
+[ext_resource type="Script" uid="uid://cdkdsdjpasebm" path="res://Sprites/Animales/Pasivos/Zorro/attack.gd" id="29_2msxx"]
+
+[sub_resource type="Resource" id="Resource_1enuv"]
+script = ExtResource("3_s6yqa")
+item_data = ExtResource("4_os6vi")
+quantity = 1
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_lv25d"]
+script = ExtResource("3_s6yqa")
+item_data = ExtResource("5_3ts74")
+quantity = 3
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_fp42e"]
+script = ExtResource("2_0dnjm")
+slot_datas = Array[ExtResource("3_s6yqa")]([SubResource("Resource_1enuv"), SubResource("Resource_lv25d"), null, null, null])
+metadata/_custom_type_script = "uid://dvh5l8iybbeeu"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_85ash"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5cord"]
+
+[sub_resource type="GDScript" id="GDScript_j52by"]
+script/source = "extends State
+
+@export var walk_duration_range: Vector2 = Vector2(2, 4)
+@export var animation_speed: float = 12.0
+@export var walk_target_radius: float = 5.0  # Radio menor para caminata
+
+@onready var nav_agent: NavigationAgent3D = $\"../../NavigationAgent3D\"
+@onready var navigation_region: NavigationRegion3D = get_tree().get_first_node_in_group(\"navigation\")
+
+var walk_timer: float = 0.0
+var current_frame: int = 0
+var frame_time: float = 0.0
+
+func enter(_previous_state: State) -> void:
+	print(\"Entrando al estado Walk.\")
+	walk_timer = randf_range(walk_duration_range.x, walk_duration_range.y)
+	owner.set_sprite_animation(\"walk\")
+	set_navigation_target()
+	current_frame = 0
+	frame_time = 0.0
+
+func set_navigation_target():
+	var nav_map = navigation_region.get_navigation_map()
+	var random_point = NavigationServer3D.map_get_closest_point(
+		nav_map,
+		owner.global_position + Vector3(
+			randf_range(-walk_target_radius, walk_target_radius),
+			0,
+			randf_range(-walk_target_radius, walk_target_radius)
+		)
+	)
+	nav_agent.target_position = random_point
+
+func physics_update(delta: float) -> void:
+	var next_pos = nav_agent.get_next_path_position()
+	var direction = (next_pos - owner.global_position).normalized()
+	
+	owner.velocity.x = direction.x * owner.speed
+	owner.velocity.z = direction.z * owner.speed
+	owner.look_at_direction(Vector2(direction.x, direction.z))
+	
+	# Animación
+	frame_time += delta
+	if frame_time >= 1.0 / animation_speed:
+		frame_time = 0.0
+		current_frame = (current_frame + 1) % 8
+		owner.update_sprite_frame(current_frame + 8 * 0)  # Fila 0 para walk
+	
+	if nav_agent.is_navigation_finished():
+		transition.emit(\"Idle\")
+	
+	walk_timer -= delta
+	if walk_timer <= 0:
+		transition.emit(\"Idle\")
+"
+
+[sub_resource type="Animation" id="Animation_j52by"]
+resource_name = "AtaqueZorro"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBoxPivot/HitBox3D/CollisionShape3D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.533333, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBoxPivot/HitBox3D/CollisionShape3D2:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.533648, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_2msxx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBoxPivot/HitBox3D/CollisionShape3D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBoxPivot/HitBox3D/CollisionShape3D2:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g8aak"]
+_data = {
+&"AtaqueZorro": SubResource("Animation_j52by"),
+&"RESET": SubResource("Animation_2msxx")
+}
+
+[sub_resource type="Shader" id="Shader_lw625"]
+code = "shader_type spatial;
+render_mode diffuse_lambert_wrap,cull_disabled;
+
+uniform float rows:hint_range(1.0, 100.0, 1) = 1;
+uniform float columns:hint_range(1.0, 100.0, 1) = 1;
+uniform float frame:hint_range(0.0, 100.0, 1) = 0;
+uniform bool invert_rows_columns = false;
+uniform sampler2D sprite:filter_nearest_mipmap;
+uniform int mode:hint_range(0, 1, 1) = 1;
+varying vec3 look_dir;
+
+
+float billboard_mode_a(vec3 CAMERA_POSITION,vec3 NODE_POSITION, mat4 MODEL_MAT,float directions){
+	vec3 direction_to_camera = normalize(CAMERA_POSITION-NODE_POSITION);
+	float angle_to_camera = atan(direction_to_camera.x,direction_to_camera.z);
+	vec4 model_direction = MODEL_MAT*vec4(1.0,0.0,0.0,0.0);
+	float y_angle = atan(model_direction.x,model_direction.z)-PI/2.0;
+	float final_angle = angle_to_camera-y_angle;
+	float int_y_angle = round((final_angle / TAU) * float(directions)) / float(directions);
+	return int_y_angle;
+}
+float billboard_mobe_b(vec3 CAMERA_POSITION,mat4 MODEL_MAT,mat4 VIEW_MAT,float directions,int ret){
+	
+    vec3 ray_origin = CAMERA_POSITION;
+      
+    vec3 object_origin = (MODEL_MAT * vec4(0.0,0.0,0.0,1.0)).xyz;
+    vec3 cam_dir = object_origin - ray_origin;
+    cam_dir = normalize((VIEW_MAT * vec4(cam_dir, 0.0)).xyz);
+
+    float angle = 180.0 - degrees(acos(dot(normalize(cam_dir.xz), normalize(look_dir.xz))));
+    float _direction = round(angle/180.0 * directions);
+
+    float flip = sign((look_dir.x * cam_dir.z) - (look_dir.z * cam_dir.x));
+	
+    flip = mix(flip, 1.0, max(step(_direction, 0.0), step(directions, _direction)));
+	float retu = ret == 0 ? _direction : flip;
+	return retu ;
+}
+void vertex() {
+		 MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(normalize(cross(vec3(0.0, 1.0, 0.0), INV_VIEW_MATRIX[2].xyz)), 0.0), vec4(0.0, 1.0, 0.0, 0.0), vec4(normalize(cross(INV_VIEW_MATRIX[0].xyz, vec3(0.0, 1.0, 0.0))), 0.0), MODEL_MATRIX[3]);
+		look_dir = MODELVIEW_NORMAL_MATRIX * NORMAL;
+		MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
+	switch (mode){
+		case 0:
+			float y = invert_rows_columns == true ? billboard_mode_a(CAMERA_POSITION_WORLD,NODE_POSITION_WORLD,MODEL_MATRIX,rows) : billboard_mode_a(CAMERA_POSITION_WORLD,NODE_POSITION_WORLD,MODEL_MATRIX,columns);
+			float x = invert_rows_columns == true ? frame/columns:frame/rows;
+			UV /= vec2(rows,columns);
+			UV += invert_rows_columns == true ?vec2(y,x):vec2(x,y);
+			break;	
+		case 1:
+			float x = invert_rows_columns == true ? frame/columns:frame/rows;
+			float y = billboard_mobe_b(CAMERA_POSITION_WORLD,MODEL_MATRIX,VIEW_MATRIX,rows,0);
+			float f = billboard_mobe_b(CAMERA_POSITION_WORLD,MODEL_MATRIX,VIEW_MATRIX,rows,1);
+			if (invert_rows_columns){
+				y = billboard_mobe_b(CAMERA_POSITION_WORLD,MODEL_MATRIX,VIEW_MATRIX,columns,0);
+				f = billboard_mobe_b(CAMERA_POSITION_WORLD,MODEL_MATRIX,VIEW_MATRIX,columns,1);
+			}
+			UV.y += invert_rows_columns == true ? x:y;
+			UV /=vec2(rows,columns);
+			UV.x +=  invert_rows_columns == true ? y : x;
+			UV *= invert_rows_columns == true ? vec2(1.0,f):vec2(f,1.0);
+			break;
+	};
+}	
+
+void fragment() {
+	vec4 sprite_texture;
+	sprite_texture = texture(sprite,UV);
+	ALBEDO = sprite_texture.rgb;
+	ALPHA = sprite_texture.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uvw3m"]
+render_priority = 0
+shader = SubResource("Shader_lw625")
+shader_parameter/rows = 5.0
+shader_parameter/columns = 8.0
+shader_parameter/frame = 0.0
+shader_parameter/invert_rows_columns = false
+shader_parameter/sprite = ExtResource("2_i1hgs")
+shader_parameter/mode = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i0hlt"]
+material = SubResource("ShaderMaterial_uvw3m")
+size = Vector2(0.54, 0.48)
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_slhus"]
+script = ExtResource("4_avi40")
+name = "idle"
+sprite = ExtResource("5_nr8sx")
+rows = 1.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_yghsa"]
+script = ExtResource("4_avi40")
+name = "walk"
+sprite = ExtResource("6_ldex1")
+rows = 8.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_t12qr"]
+script = ExtResource("4_avi40")
+name = "rest"
+sprite = ExtResource("7_20yls")
+rows = 6.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_2rkmm"]
+script = ExtResource("4_avi40")
+name = "eating"
+sprite = ExtResource("8_kodb0")
+rows = 8.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_giyhu"]
+script = ExtResource("4_avi40")
+name = "flee"
+sprite = ExtResource("9_gvxel")
+rows = 8.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_ql158"]
+script = ExtResource("4_avi40")
+name = "explore"
+sprite = ExtResource("10_de0u5")
+rows = 8.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_7cd1d"]
+script = ExtResource("4_avi40")
+name = "death"
+sprite = ExtResource("2_i1hgs")
+rows = 5.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3ts74"]
+height = 0.537842
+radius = 2.47266
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85ash"]
+albedo_color = Color(0, 0.346667, 0.4, 1)
+
+[sub_resource type="HeightMapShape3D" id="HeightMapShape3D_o664n"]
+
+[node name="Zorro" type="CharacterBody3D"]
+script = ExtResource("1_avi40")
+inventory_data = SubResource("Resource_fp42e")
+sprite_node_path = NodePath("Sprite3DBillBoard")
+attack_speed = 1.0
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("entity")]
+script = ExtResource("1_kthyf")
+current = 45
+max = 45
+entity = NodePath("..")
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="HurtBox3D" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_5cord")
+health = NodePath("../Health")
+metadata/_custom_type_script = "uid://dyxvt8yarxaff"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_85ash")
+debug_color = Color(0.960356, 0.153795, 0.247695, 0.42)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_5cord")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("CURRENT_STATE")]
+script = ExtResource("11_m2hq6")
+CURRENT_STATE = NodePath("Idle")
+metadata/_custom_type_script = "uid://5a2dtlgn6dl4"
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("13_nr8sx")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = SubResource("GDScript_j52by")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="Explore" type="Node" parent="StateMachine"]
+script = ExtResource("15_20yls")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="Eat" type="Node" parent="StateMachine"]
+script = ExtResource("16_kodb0")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("17_gvxel")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="Rest" type="Node" parent="StateMachine"]
+script = ExtResource("18_de0u5")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="StateFlee" type="Node" parent="StateMachine"]
+script = ExtResource("19_de0u5")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="StateDeath" type="Node" parent="StateMachine"]
+script = ExtResource("24_s6yqa")
+loot_container_scene = ExtResource("17_2msxx")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("27_lv25d")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("29_2msxx")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_g8aak")
+}
+
+[node name="Sprite3DBillBoard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0213951, 0)
+mesh = SubResource("PlaneMesh_i0hlt")
+skeleton = NodePath("../CollisionShape3D")
+script = ExtResource("3_m2hq6")
+animations_array = Array[ExtResource("4_avi40")]([SubResource("Resource_slhus"), SubResource("Resource_yghsa"), SubResource("Resource_t12qr"), SubResource("Resource_2rkmm"), SubResource("Resource_giyhu"), SubResource("Resource_ql158"), SubResource("Resource_7cd1d")])
+animation = 6
+frame = 0.0
+sprite_scale = 0.03
+
+[node name="Detector" type="RayCast3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, -2.18557e-08, 0.5, 0, -0.5, -2.18557e-08, 0, 0, 0)
+
+[node name="AreaHunt" type="Area3D" parent="."]
+collision_layer = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaHunt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0108643, 0)
+shape = SubResource("CylinderShape3D_3ts74")
+disabled = true
+debug_color = Color(0.03, 1, 0.127, 0.419608)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_85ash")
+
+[node name="HitBoxPivot" type="Node3D" parent="."]
+
+[node name="HitBox3D" type="Area3D" parent="HitBoxPivot"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0.7494)
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("18_g8aak")
+amount = 5
+metadata/_custom_type_script = "uid://dl46g2gg100af"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxPivot/HitBox3D"]
+shape = SubResource("HeightMapShape3D_o664n")
+disabled = true
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="HitBoxPivot/HitBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.826233, -1.49862)
+shape = SubResource("HeightMapShape3D_o664n")
+disabled = true
+
+[connection signal="body_entered" from="AreaHunt" to="." method="_on_area_hunt_body_entered"]

@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://s4lxnpcjepnu"]
+
+[ext_resource type="Script" uid="uid://c6pc5dym64305" path="res://Weapons/Word/arrow.gd" id="1_soxdj"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_soxdj"]
+load_path = "res://.godot/imported/Items01.png-7e88463f066ea154816ed1ccaa6b9200.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hefgi"]
+atlas = SubResource("CompressedTexture2D_soxdj")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5xss8"]
+size = Vector3(0.493164, 0.132446, 0.0983429)
+
+[node name="Arrow" type="Area3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+script = ExtResource("1_soxdj")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(-9.31455e-08, -9.2304e-08, 3, -2.11167, 2.13092, 0, -2.13092, -2.11167, -1.31134e-07, 0, 0, 0)
+texture_filter = 0
+texture = SubResource("AtlasTexture_hefgi")
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(-2.11018, 2.13239, -1.31134e-07, 9.22389e-08, -9.32099e-08, -3, -2.13239, -2.11018, 5.73206e-15, 0, 0, 0)
+texture_filter = 0
+texture = SubResource("AtlasTexture_hefgi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0141602, -0.0022583, -0.000450134)
+shape = SubResource("BoxShape3D_5xss8")

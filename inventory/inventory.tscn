@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmjqfisyms5g"]
+
+[ext_resource type="Script" uid="uid://3aov0ir0ughc" path="res://inventory/inventory.gd" id="1_h5oh6"]
+
+[node name="Inventory" type="PanelContainer"]
+offset_right = 369.0
+offset_bottom = 206.0
+script = ExtResource("1_h5oh6")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ItemGrid" type="GridContainer" parent="MarginContainer"]
+layout_mode = 2
+columns = 6

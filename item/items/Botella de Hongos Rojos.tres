@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDataConsumable" load_steps=4 format=3 uid="uid://cn3rgs8r23x50"]
+
+[ext_resource type="Script" uid="uid://b0b4kttro65ma" path="res://item/item_data_consumable.gd" id="1_ifgmy"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_u4j1q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc3b4"]
+atlas = ExtResource("2_u4j1q")
+region = Rect2(96, 16, 16, 16)
+
+[resource]
+script = ExtResource("1_ifgmy")
+heal_value = 5
+name = "Botella de Hongos Rojos"
+description = "Una botella con extracto de hongos rojos. Restaura salud al consumirla."
+stackable = true
+texture = SubResource("AtlasTexture_gc3b4")

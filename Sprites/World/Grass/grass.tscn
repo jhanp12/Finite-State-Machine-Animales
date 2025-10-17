@@ -1,0 +1,104 @@
+[gd_scene load_steps=17 format=3 uid="uid://c6w8ui3jxefpe"]
+
+[ext_resource type="Script" uid="uid://b2yn5kbxv52y4" path="res://Sprites/World/Grass/grass.gd" id="1_p07dm"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="2_02dbl"]
+[ext_resource type="Script" uid="uid://c5f4l7s7u0wcl" path="res://inventory/slot_data.gd" id="3_obm4f"]
+[ext_resource type="Texture2D" uid="uid://be55n5pf24rhg" path="res://Sprites/World/Grass/Grass.png" id="3_t2sv5"]
+[ext_resource type="Resource" uid="uid://c58yiakb8j1ut" path="res://item/items/Tela.tres" id="4_6xnwi"]
+[ext_resource type="Script" uid="uid://dyxvt8yarxaff" path="res://addons/health_hitbox_hurtbox/3d/hurt_box_3d/hurt_box_3d.gd" id="4_fw162"]
+[ext_resource type="Texture2D" uid="uid://b4oh53pkuxp3t" path="res://Sprites/World/Grass/GrassEffect.png" id="5_02dbl"]
+
+[sub_resource type="Resource" id="Resource_fw162"]
+script = ExtResource("3_obm4f")
+item_data = ExtResource("4_6xnwi")
+quantity = 1
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d0hae"]
+size = Vector3(0.894104, 0.861389, 0.861328)
+
+[sub_resource type="HeightMapShape3D" id="HeightMapShape3D_d0hae"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2sv5"]
+atlas = ExtResource("5_02dbl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fw162"]
+atlas = ExtResource("5_02dbl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0hae"]
+atlas = ExtResource("5_02dbl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cr66o"]
+atlas = ExtResource("5_02dbl")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obm4f"]
+atlas = ExtResource("5_02dbl")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6xnwi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2sv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fw162")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0hae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cr66o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obm4f")
+}],
+"loop": true,
+"name": &"GrassBreak",
+"speed": 5.0
+}]
+
+[node name="Grass" type="Node3D"]
+script = ExtResource("1_p07dm")
+slot_data = SubResource("Resource_fw162")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("entity")]
+script = ExtResource("2_02dbl")
+current = 1
+max = 1
+entity = NodePath("..")
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 2
+texture_filter = 0
+texture = ExtResource("3_t2sv5")
+
+[node name="HurtBox3D" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_fw162")
+health = NodePath("../Health")
+metadata/_custom_type_script = "uid://dyxvt8yarxaff"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox3D"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.00143433, 0.00177612, -0.000390625)
+shape = SubResource("BoxShape3D_d0hae")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("HeightMapShape3D_d0hae")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+billboard = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_6xnwi")
+animation = &"GrassBreak"

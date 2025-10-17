@@ -1,0 +1,20 @@
+[gd_scene load_steps=6 format=3 uid="uid://c7fkxanrckjyf"]
+
+[ext_resource type="Script" uid="uid://bf0lalhrkuvkx" path="res://Interactable/lootable_corpse.gd" id="1_b8b1k"]
+[ext_resource type="Script" uid="uid://dvh5l8iybbeeu" path="res://inventory/inventory_data.gd" id="2_auqq1"]
+[ext_resource type="Script" uid="uid://c5f4l7s7u0wcl" path="res://inventory/slot_data.gd" id="3_1wmyg"]
+
+[sub_resource type="Resource" id="Resource_wq050"]
+script = ExtResource("2_auqq1")
+slot_datas = Array[ExtResource("3_1wmyg")]([null, null, null, null, null])
+metadata/_custom_type_script = "uid://dvh5l8iybbeeu"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sk0vi"]
+
+[node name="LootableCorpse" type="StaticBody3D" groups=["LootableCorpse", "external_inventory"]]
+collision_layer = 8
+script = ExtResource("1_b8b1k")
+inventory_data = SubResource("Resource_wq050")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_sk0vi")

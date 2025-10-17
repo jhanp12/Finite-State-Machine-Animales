@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://b4qccqfskdbq"]
+
+[ext_resource type="Script" uid="uid://cj2bb0twy6uyp" path="res://item/item_data.gd" id="1_ehmqw"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_3mpei"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1p06"]
+atlas = ExtResource("2_3mpei")
+region = Rect2(0, 80, 16, 16)
+
+[resource]
+script = ExtResource("1_ehmqw")
+name = "Piedra"
+description = "Una piedra robusta y versátil, perfecta para crear herramientas o como material base para crafteo."
+stackable = true
+texture = SubResource("AtlasTexture_v1p06")

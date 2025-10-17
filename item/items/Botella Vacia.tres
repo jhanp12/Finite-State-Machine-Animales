@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://crjn03w8qrqll"]
+
+[ext_resource type="Script" uid="uid://cj2bb0twy6uyp" path="res://item/item_data.gd" id="1_m076i"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_2jkvu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vqld"]
+atlas = ExtResource("2_2jkvu")
+region = Rect2(16, 32, 16, 16)
+
+[resource]
+script = ExtResource("1_m076i")
+name = "Botella Vacia"
+description = "Botella vacia genial para llenar de cosas utiles."
+stackable = true
+texture = SubResource("AtlasTexture_5vqld")

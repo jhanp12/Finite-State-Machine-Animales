@@ -1,0 +1,41 @@
+[gd_scene load_steps=11 format=3 uid="uid://dxggfmulmhsig"]
+
+[ext_resource type="Script" uid="uid://djro8dihegg2o" path="res://Interactable/chest.gd" id="1_mgdnk"]
+[ext_resource type="Script" uid="uid://dvh5l8iybbeeu" path="res://inventory/inventory_data.gd" id="2_jgm1h"]
+[ext_resource type="Resource" uid="uid://cmlyecumk3ohk" path="res://item/items/Pluma.tres" id="3_hekol"]
+[ext_resource type="Script" uid="uid://c5f4l7s7u0wcl" path="res://inventory/slot_data.gd" id="4_3yvjd"]
+[ext_resource type="Texture2D" uid="uid://b3g0qxendsbbj" path="res://addons/godot-prototype-texture/PNG/grid_red_512x512.png" id="5_vp1i5"]
+
+[sub_resource type="Resource" id="Resource_kdhnk"]
+script = ExtResource("4_3yvjd")
+item_data = ExtResource("3_hekol")
+quantity = 1
+
+[sub_resource type="Resource" id="Resource_vbgrd"]
+script = ExtResource("2_jgm1h")
+slot_datas = Array[ExtResource("4_3yvjd")]([SubResource("Resource_kdhnk"), null, null, null, null])
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hk3fa"]
+albedo_texture = ExtResource("5_vp1i5")
+normal_enabled = true
+normal_scale = 0.36
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_1tnxf"]
+material = SubResource("StandardMaterial3D_hk3fa")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xkaxg"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="Chest" type="StaticBody3D" groups=["external_inventory"]]
+collision_layer = 8
+script = ExtResource("1_mgdnk")
+inventory_data = SubResource("Resource_vbgrd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_1tnxf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("ConcavePolygonShape3D_xkaxg")

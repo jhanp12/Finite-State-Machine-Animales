@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://duu1ghxxm6dd5"]
+
+[ext_resource type="Script" uid="uid://dmkpam3ym33ad" path="res://Weapons/Word/init_weapon.gd" id="1_41435"]
+[ext_resource type="Script" uid="uid://diul5to34ovbf" path="res://Weapons/weapons.gd" id="3_31mjs"]
+[ext_resource type="ArrayMesh" uid="uid://bgfemmim4ww5h" path="res://Weapons/Espada madera/Espada Madera.res" id="3_qyo8t"]
+
+[sub_resource type="Resource" id="Resource_60q5v"]
+script = ExtResource("3_31mjs")
+name = &"Arma 2"
+position = Vector3(-1.16, -0.78, -0.975)
+rotation = Vector3(0, -85.2, 12.3)
+scale = Vector3(0.3, 0.3, 0.3)
+sway_min = Vector2(-20, -20)
+sway_max = Vector2(20, 20)
+sway_speed_position = 0.07
+sway_speed_rotation = 0.1
+sway_amount_position = 0.1
+sway_amount_rotation = 2.0
+idle_sway_adjustment = 10.0
+idle_sway_rotation_strength = 300.0
+random_sway_amount = 5.0
+mesh = ExtResource("3_qyo8t")
+shadow = false
+attack_animation = "Ataque mele"
+is_melee = false
+damage = 10
+attack_cooldown = 0.8
+attack_active_frame = 0.2
+attack_recovery_frame = 0.5
+allow_movement_during_attack = false
+knockback_force = 2.0
+hitbox_size = Vector3(0.5, 0.5, 1)
+hitbox_offset = Vector3(0, 0, 1)
+movement_speed_multiplier = 1.0
+max_combo_hits = 3
+
+[sub_resource type="Gradient" id="Gradient_ct83n"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_uybcm"]
+seed = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wdxpl"]
+generate_mipmaps = false
+color_ramp = SubResource("Gradient_ct83n")
+noise = SubResource("FastNoiseLite_uybcm")
+
+[node name="Weapon" type="Node3D"]
+transform = Transform3D(0.0245271, -0.00534778, -0.298948, 0.0639091, 0.293114, 0, 0.292086, -0.063685, 0.0251034, -1.16, -0.78, -0.975)
+script = ExtResource("1_41435")
+WEAPON_TYPE = SubResource("Resource_60q5v")
+sway_noise = SubResource("NoiseTexture2D_wdxpl")
+sway_speed = 10.0
+
+[node name="WeaponMesh" type="MeshInstance3D" parent="."]
+layers = 2
+mesh = ExtResource("3_qyo8t")

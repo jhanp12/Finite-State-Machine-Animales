@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://s68qfcxbyvuq"]
+
+[ext_resource type="Script" uid="uid://cj2bb0twy6uyp" path="res://item/item_data.gd" id="1_svwvc"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_kiy36"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujoyh"]
+atlas = ExtResource("2_kiy36")
+region = Rect2(16, 16, 16, 16)
+
+[resource]
+script = ExtResource("1_svwvc")
+name = "Manzana"
+description = "una simple manzana"
+stackable = true
+texture = SubResource("AtlasTexture_ujoyh")

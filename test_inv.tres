@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="InventoryData" load_steps=23 format=3 uid="uid://bwignckmw4n72"]
+
+[ext_resource type="Script" uid="uid://dvh5l8iybbeeu" path="res://inventory/inventory_data.gd" id="1_r1mqn"]
+[ext_resource type="Script" uid="uid://c5f4l7s7u0wcl" path="res://inventory/slot_data.gd" id="2_vmx8d"]
+[ext_resource type="Resource" uid="uid://cmlyecumk3ohk" path="res://item/items/Pluma.tres" id="4_aowcg"]
+[ext_resource type="Resource" uid="uid://dwjf7ktwghw43" path="res://item/items/EspadaMadera.tres" id="5_42vf7"]
+[ext_resource type="Resource" uid="uid://s68qfcxbyvuq" path="res://item/items/Manzana.tres" id="7_s47d2"]
+[ext_resource type="Resource" uid="uid://b0twfpeh31oup" path="res://item/items/Armadura de Cuero.tres" id="8_p67x7"]
+[ext_resource type="Resource" uid="uid://2a4g6vagia1g" path="res://item/items/Rama.tres" id="9_33omn"]
+[ext_resource type="Resource" uid="uid://n16se8wvxsws" path="res://item/items/Liana.tres" id="11_2irb7"]
+[ext_resource type="Resource" uid="uid://ch21xakvai5ru" path="res://item/items/ArcoDeMadera.tres" id="11_7ykrn"]
+[ext_resource type="Resource" uid="uid://c58yiakb8j1ut" path="res://item/items/Tela.tres" id="12_3wr36"]
+[ext_resource type="Resource" uid="uid://xt40xm5fq3pr" path="res://item/items/Arrow.tres" id="12_4n3ft"]
+[ext_resource type="Resource" uid="uid://cjpulu8uu5woj" path="res://item/items/Hongo Marrones.tres" id="13_44fsq"]
+
+[sub_resource type="Resource" id="Resource_mhiju"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("13_44fsq")
+quantity = 8
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_didqr"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("11_2irb7")
+quantity = 6
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_ttprp"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("7_s47d2")
+quantity = 10
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_bbykp"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("4_aowcg")
+quantity = 7
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_7boai"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("9_33omn")
+quantity = 6
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_mqabp"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("12_3wr36")
+quantity = 5
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_87rnb"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("5_42vf7")
+quantity = 1
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_7ykrn"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("8_p67x7")
+quantity = 1
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_4n3ft"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("11_7ykrn")
+quantity = 1
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_m4ui6"]
+script = ExtResource("2_vmx8d")
+item_data = ExtResource("12_4n3ft")
+quantity = 3
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[resource]
+script = ExtResource("1_r1mqn")
+slot_datas = Array[ExtResource("2_vmx8d")]([SubResource("Resource_mhiju"), SubResource("Resource_didqr"), SubResource("Resource_ttprp"), SubResource("Resource_bbykp"), SubResource("Resource_7boai"), SubResource("Resource_mqabp"), SubResource("Resource_87rnb"), SubResource("Resource_7ykrn"), SubResource("Resource_4n3ft"), SubResource("Resource_m4ui6"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])

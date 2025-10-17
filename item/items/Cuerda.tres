@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://cie1w0fg1qghr"]
+
+[ext_resource type="Script" uid="uid://cj2bb0twy6uyp" path="res://item/item_data.gd" id="1_hgde8"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_j1r8c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1d5a"]
+atlas = ExtResource("2_j1r8c")
+region = Rect2(32, 80, 16, 16)
+
+[resource]
+script = ExtResource("1_hgde8")
+name = "Cuerda"
+description = "Cuerda resistente y versátil, esencial para fabricar herramientas y vestimenta."
+stackable = true
+texture = SubResource("AtlasTexture_o1d5a")

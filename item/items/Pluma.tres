@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://cmlyecumk3ohk"]
+
+[ext_resource type="Script" uid="uid://cj2bb0twy6uyp" path="res://item/item_data.gd" id="1_hi0n4"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_ryash"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wt02y"]
+atlas = ExtResource("2_ryash")
+region = Rect2(32, 64, 16, 16)
+
+[resource]
+script = ExtResource("1_hi0n4")
+name = "Pluma"
+description = "Pluma ligera y resistente, ideal para fabricar flechas, y como material de crafteo."
+stackable = true
+texture = SubResource("AtlasTexture_wt02y")

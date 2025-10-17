@@ -1,0 +1,60 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3 uid="uid://dfxxqckwrusya"]
+
+[ext_resource type="Texture2D" uid="uid://b2ogn22qo64ii" path="res://ui/LifeOverCrack.png" id="1_fxjro"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxjro"]
+atlas = ExtResource("1_fxjro")
+region = Rect2(0, 0, 45, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wi1h"]
+atlas = ExtResource("1_fxjro")
+region = Rect2(45, 0, 45, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asfgm"]
+atlas = ExtResource("1_fxjro")
+region = Rect2(90, 0, 45, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yambl"]
+atlas = ExtResource("1_fxjro")
+region = Rect2(135, 0, 45, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpp0s"]
+atlas = ExtResource("1_fxjro")
+region = Rect2(180, 0, 45, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyn8v"]
+atlas = ExtResource("1_fxjro")
+region = Rect2(225, 0, 45, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fayvn"]
+atlas = ExtResource("1_fxjro")
+region = Rect2(270, 0, 45, 35)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxjro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wi1h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_asfgm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yambl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpp0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyn8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fayvn")
+}],
+"loop": true,
+"name": &"crack_anim",
+"speed": 5.0
+}]

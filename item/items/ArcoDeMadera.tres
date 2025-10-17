@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDataWeapon" load_steps=5 format=3 uid="uid://ch21xakvai5ru"]
+
+[ext_resource type="Script" uid="uid://b1wkun5eectdg" path="res://inventory/item_data_weapon.gd" id="1_yv4b4"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_y42bp"]
+[ext_resource type="Resource" uid="uid://d38phkkhpix4i" path="res://Weapons/Arco/ArcoMadera.tres" id="3_qalyv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_co4si"]
+atlas = ExtResource("2_y42bp")
+region = Rect2(80, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_yv4b4")
+weapon_resource = ExtResource("3_qalyv")
+name = "Arco de Madera"
+description = "Un arco Sencillo para cazar."
+stackable = false
+texture = SubResource("AtlasTexture_co4si")

@@ -1,0 +1,1252 @@
+[gd_scene load_steps=69 format=3 uid="uid://cvolcvme8326j"]
+
+[ext_resource type="Script" uid="uid://dr4pdtcyg8doy" path="res://player/Player.gd" id="1_e81wq"]
+[ext_resource type="Resource" uid="uid://bwignckmw4n72" path="res://test_inv.tres" id="2_0avo1"]
+[ext_resource type="Script" uid="uid://5a2dtlgn6dl4" path="res://script/state_machine.gd" id="3_ig572"]
+[ext_resource type="Script" uid="uid://cdqgmrf11cjdk" path="res://inventory/inventory_data_equip.gd" id="3_rto2a"]
+[ext_resource type="Script" uid="uid://uafg60bxx0gq" path="res://player/IdlePlayerState.gd" id="4_307v1"]
+[ext_resource type="PackedScene" uid="uid://duu1ghxxm6dd5" path="res://Weapons/Word/crowbar.tscn" id="4_c380i"]
+[ext_resource type="Script" uid="uid://c5f4l7s7u0wcl" path="res://inventory/slot_data.gd" id="4_ttslr"]
+[ext_resource type="Script" uid="uid://dmjp88ws4hxgj" path="res://script/recoil.gd" id="5_frrke"]
+[ext_resource type="Script" uid="uid://b2lgkqsjnxvor" path="res://inventory/inventory_data_weapon.gd" id="5_mu1c8"]
+[ext_resource type="Script" uid="uid://bveow0smnkwsw" path="res://inventory/inventory_data_projectile.gd" id="6_1so5t"]
+[ext_resource type="Script" uid="uid://cwexm1o8mopp8" path="res://script/Reticle.gd" id="6_aj33r"]
+[ext_resource type="Script" uid="uid://dx1eedm2iu4hh" path="res://inventory/CraftRecipe.gd" id="6_ky4gy"]
+[ext_resource type="Theme" uid="uid://cxuv4to4o4t05" path="res://ui/themes/debug.tres" id="7_286w0"]
+[ext_resource type="Script" uid="uid://ds12rpyaryung" path="res://inventory/inventory_data_craft.gd" id="7_l8n10"]
+[ext_resource type="Resource" uid="uid://cilm8sacq5acr" path="res://Weapons/Espada madera/new_resource.tres" id="7_xisad"]
+[ext_resource type="Script" uid="uid://c7fajl4hwtfnr" path="res://player/Debug.gd" id="8_mvb8h"]
+[ext_resource type="Script" uid="uid://ct3yd6x1vkkxv" path="res://player/WalkingPlayerState.gd" id="9_bou82"]
+[ext_resource type="Script" uid="uid://cj2q7nnpnxn7a" path="res://player/SprintingPlayerState.gd" id="10_x27kk"]
+[ext_resource type="Script" uid="uid://dqxx31rbqpvsd" path="res://player/CrouchingPlayerState.gd" id="11_lyhrs"]
+[ext_resource type="Script" uid="uid://dyxvt8yarxaff" path="res://addons/health_hitbox_hurtbox/3d/hurt_box_3d/hurt_box_3d.gd" id="12_5ejfk"]
+[ext_resource type="Script" uid="uid://dklmgk7cy2ssq" path="res://player/SlidingPlayerState.gd" id="12_ey64m"]
+[ext_resource type="Script" uid="uid://c07jp0gnt4c6o" path="res://player/JumpingPlayerState.gd" id="13_ku8rg"]
+[ext_resource type="Script" uid="uid://dl46g2gg100af" path="res://addons/health_hitbox_hurtbox/3d/hit_box_3d/hit_box_3d.gd" id="14_r7pn3"]
+[ext_resource type="Script" uid="uid://i0gc311jebtx" path="res://player/FallingPlayerState.gd" id="14_w6s5e"]
+[ext_resource type="Texture2D" uid="uid://b2y5m6getyhdn" path="res://ui/LifeUnder1.png" id="17_2uvqg"]
+[ext_resource type="Script" uid="uid://cd2vqvw3yr0y8" path="res://player/SubViewport.gd" id="17_k31bs"]
+[ext_resource type="Texture2D" uid="uid://y8rr5qm4kbo7" path="res://ui/LifeOver.png" id="18_1s1yo"]
+[ext_resource type="Script" uid="uid://bboi70nsfoqt" path="res://player/WeaponCamara.gd" id="18_tij1v"]
+[ext_resource type="FontFile" uid="uid://cdps31d204fcf" path="res://ui/Fonts/Kenney Mini.ttf" id="19_2uvqg"]
+[ext_resource type="Texture2D" uid="uid://4xhro1fas72" path="res://ui/LifeProgress1.png" id="19_5ejfk"]
+[ext_resource type="Script" uid="uid://dsdywxydukq1b" path="res://player/progressHealt.gd" id="19_b8hi5"]
+[ext_resource type="SpriteFrames" uid="uid://dfxxqckwrusya" path="res://ui/crack_animations.tres" id="21_1s1yo"]
+[ext_resource type="Texture2D" uid="uid://cxgpbbtj7f40g" path="res://ui/InvUnder.png" id="22_pnw6m"]
+[ext_resource type="Script" uid="uid://c6t1oo0bik4a2" path="res://player/analysis_progress.gd" id="22_q28gw"]
+[ext_resource type="Texture2D" uid="uid://8onq67f05ye0" path="res://ui/InvProgress.png" id="23_1so5t"]
+[ext_resource type="Script" uid="uid://cvnrxntrogvno" path="res://player/interact_prompt.gd" id="23_jd2rm"]
+[ext_resource type="Script" uid="uid://co3becgwbo68h" path="res://player/climbing_player_state.gd" id="25_4p03r"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="29_b8hi5"]
+
+[sub_resource type="Resource" id="Resource_b8hi5"]
+script = ExtResource("3_rto2a")
+slot_datas = Array[ExtResource("4_ttslr")]([])
+metadata/_custom_type_script = "uid://cdqgmrf11cjdk"
+
+[sub_resource type="Resource" id="Resource_2uvqg"]
+script = ExtResource("5_mu1c8")
+slot_datas = Array[ExtResource("4_ttslr")]([])
+metadata/_custom_type_script = "uid://b2lgkqsjnxvor"
+
+[sub_resource type="Resource" id="Resource_55jnj"]
+script = ExtResource("6_1so5t")
+slot_datas = Array[ExtResource("4_ttslr")]([])
+metadata/_custom_type_script = "uid://bveow0smnkwsw"
+
+[sub_resource type="Resource" id="Resource_1s1yo"]
+script = ExtResource("7_l8n10")
+recipes = Array[ExtResource("6_ky4gy")]([])
+slot_datas = Array[ExtResource("4_ttslr")]([])
+metadata/_custom_type_script = "uid://ds12rpyaryung"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jd2rm"]
+height = 2.88458
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s3wiy"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_owwc5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rgado"]
+
+[sub_resource type="Animation" id="Animation_5mjqi"]
+resource_name = "ClimbingIdle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.433333, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.0103536, 1.5196, 0), Vector3(0.01, 1.53, 0), Vector3(0.0103536, 1.5196, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5i6fj"]
+resource_name = "ClimbingMove"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.0103536, 1.5196, 0), Vector3(0.0373563, 1.5466, 0), Vector3(0.0103536, 1.5196, 0), Vector3(-0.037, 1.547, 0), Vector3(0.0103536, 1.5196, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.0349066), Vector3(0, 0, 0), Vector3(0, 0, -0.0349066), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6rwf6"]
+resource_name = "Crouch"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.0, 1.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.75, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraController:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0), Vector3(0, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dyv65"]
+resource_name = "JumpEnd"
+length = 0.4
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0, -0.0030006, -0.0243534, -0.05, -0.00254537, 0.05, 0.00183832, -3.10012e-05, -0.2, 0.000282819, 0.25, 0),
+"times": PackedFloat32Array(0, 0.1, 0.4)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.1, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nir07"]
+resource_name = "JumpStart"
+length = 0.55
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.1, 0.000322522, -0.0153739, -0.1, 0, 0.3, 0, 0, -0.15, -0.000101706, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2, 0.55)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.5, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ra80c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraController:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.507086, 0)]
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CameraController:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.127639, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CameraController:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CameraController:position:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ShapeCast3D:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PlayerStateMachine/SlidingPlayerState:SPEED")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CameraController/Camera3D:fov")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [75.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CameraController/Camera3D:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CameraController/Camera3D:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.968, -0.635, -0.793)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.0872665, 1.41372, -0.23911)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/HitBox3D/CollisionShape3D:shape")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("BoxShape3D_rgado")]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/HitBox3D/CollisionShape3D:disabled")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("CameraController:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2sq2c"]
+resource_name = "Sliding"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.0, 1.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.75, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShapeCast3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0), Vector3(0, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PlayerStateMachine/SlidingPlayerState:SPEED")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [6.0, 4.0]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PlayerStateMachine/SlidingPlayerState")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CameraController/Camera3D:fov")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3, 4.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [75.0, 84.0, 75.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CameraController/Camera3D:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.25, 0), Vector3(0, 0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CameraController/Camera3D:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.5, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.0925025, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mnuat"]
+resource_name = "Sprinting"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.0596795, -0.1, -0.0428849, 0.1, 0.0298895, 0.0739744, -0.1, 0.0201429, 0.1, -0.031189, -0.0722241, -0.1, 0.0201429, 0.1, -0.0123456, -0.0832702, -0.1, 0, 0.1, 0.00909679, -0.000269085, -0.2, -0.00981132, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.8, 1, 1.2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.2, 0.0219927, 0.0596795, -0.1, 0.00129955, 0.1, -0.0116959, -0.0371364, -0.1, 0.00909679, 0.1, 0.00324886, 0.0596795, -0.1, 0.00194931, 0.1, -0.00324886, -0.0377862, -0.1, 0.00779725, 0.1, 0.0045484, 0, -0.1, -0.000269085, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.8, 1, 1.2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraController/Camera3D:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.8, 1, 1.2)
+}
+
+[sub_resource type="Animation" id="Animation_o3xh6"]
+resource_name = "Walking"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0.014868, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, -0.0151413, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0.014868, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(1.5, -0.25, 0, 0.2, 0.00704634, 1.54463, -0.25, 0, 0.25, 0, 1.5, -0.2, 0.00825882, 0.2, 0.00734949, 1.54463, -0.25, 0, 0.25, 0, 1.5, -0.2, 0.00613689, 0.2, 7.45058e-05),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraController:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2671a"]
+_data = {
+&"ClimbingIdle": SubResource("Animation_5mjqi"),
+&"ClimbingMove": SubResource("Animation_5i6fj"),
+&"Crouch": SubResource("Animation_6rwf6"),
+&"JumpEnd": SubResource("Animation_dyv65"),
+&"JumpStart": SubResource("Animation_nir07"),
+&"RESET": SubResource("Animation_ra80c"),
+&"Sliding": SubResource("Animation_2sq2c"),
+&"Sprinting": SubResource("Animation_mnuat"),
+&"Walking": SubResource("Animation_o3xh6")
+}
+
+[sub_resource type="Animation" id="Animation_vjpun"]
+resource_name = "Ataque mele"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.968, -0.635, -0.793), Vector3(1.02063, -0.431829, -0.793), Vector3(-0.769464, -0.635, -0.793), Vector3(0.968, -0.635, -0.793)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.0872665, 1.41372, -0.23911), Vector3(0.205805, 1.03518, -0.138654), Vector3(0.64164, 2.28393, -1.40728), Vector3(0.0872665, 1.41372, -0.23911)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/HitBox3D/CollisionShape3D:shape")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("BoxShape3D_rgado"), SubResource("BoxShape3D_rgado"), SubResource("BoxShape3D_rgado"), SubResource("BoxShape3D_rgado")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/HitBox3D/CollisionShape3D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, true, true]
+}
+
+[sub_resource type="Animation" id="Animation_55jnj"]
+resource_name = "Draw"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.66571, -0.78, -0.975), Vector3(-0.03429, -0.197482, -0.975)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.0234143, 2.82731, 0.281486), Vector3(0.0234143, 2.82731, 0.281486)]
+}
+
+[sub_resource type="Animation" id="Animation_a2xo5"]
+resource_name = "Equip"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.66571, -1.7497, -0.975), Vector3(0.66571, -0.78, -0.975)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.0234143, 2.82731, 0.281486), Vector3(0.0234143, 2.82731, 0.281486)]
+}
+
+[sub_resource type="Animation" id="Animation_art4l"]
+resource_name = "Hide"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.66571, -0.78, -0.975), Vector3(0.66571, -1.7497, -0.975)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.0234143, 2.82731, 0.281486), Vector3(0.0234143, 2.82731, 0.281486)]
+}
+
+[sub_resource type="Animation" id="Animation_dx5ib"]
+resource_name = "Hold"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.03429, -0.197482, -0.975)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.0234143, 2.82731, 0.281486)]
+}
+
+[sub_resource type="Animation" id="Animation_pnw6m"]
+resource_name = "Idle"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.66571, -0.78, -0.975)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.0234143, 2.82731, 0.281486)]
+}
+
+[sub_resource type="Animation" id="Animation_o5kh4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.968, -0.635, -0.793)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.0872665, 1.41372, -0.23911)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/HitBox3D/CollisionShape3D:shape")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("BoxShape3D_rgado")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/HitBox3D/CollisionShape3D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/MuzzlePosition:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.431741, 1.96493, 2.66999)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/MuzzlePosition:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.133268, 0.648434, 0.179477)]
+}
+
+[sub_resource type="Animation" id="Animation_1so5t"]
+resource_name = "Shoot"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.03429, -0.197482, -0.975), Vector3(-0.03429, -0.197482, -1.08627), Vector3(-0.03429, -0.197482, -0.975)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.0234143, 2.82731, 0.281486), Vector3(0.0234143, 2.82731, 0.281486)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/MuzzlePosition:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.431741, 1.96493, 2.66999)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CameraController/Camera3D/WeaponRig/Weapon/MuzzlePosition:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.133268, 0.648434, 0.179477)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5oivy"]
+_data = {
+&"Ataque mele": SubResource("Animation_vjpun"),
+&"Draw": SubResource("Animation_55jnj"),
+&"Equip": SubResource("Animation_a2xo5"),
+&"Hide": SubResource("Animation_art4l"),
+&"Hold": SubResource("Animation_dx5ib"),
+&"Idle": SubResource("Animation_pnw6m"),
+&"RESET": SubResource("Animation_o5kh4"),
+&"Shoot": SubResource("Animation_1so5t")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ysxvg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1s1yo"]
+font = ExtResource("19_2uvqg")
+font_color = Color(0.996078, 0.752941, 0.298039, 1)
+outline_size = 8
+outline_color = Color(0.133333, 0.0196078, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_q28gw"]
+font = ExtResource("19_2uvqg")
+outline_size = 3
+outline_color = Color(0.0445579, 0.0445578, 0.0445578, 1)
+shadow_size = 5
+shadow_color = Color(0.201659, 0.215047, 0.194983, 0)
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "ANIMATIONPLAYER", "CROUCH_SHAPECAST", "WEAPON_CONTROLLER", "health_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18951, 0)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_e81wq")
+inventory_data = ExtResource("2_0avo1")
+equip_inventory_data = SubResource("Resource_b8hi5")
+weapon_inventory_data = SubResource("Resource_2uvqg")
+projectile_inventory_data = SubResource("Resource_55jnj")
+craft_inventory_data = SubResource("Resource_1s1yo")
+CAMERA_CONTROLLER = NodePath("CameraController")
+ANIMATIONPLAYER = NodePath("AnimationPlayer")
+CROUCH_SHAPECAST = NodePath("ShapeCast3D")
+WEAPON_CONTROLLER = NodePath("CameraController/Camera3D/WeaponRig/Weapon")
+health_component = NodePath("Health")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("entity")]
+script = ExtResource("29_b8hi5")
+entity = NodePath("..")
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="HurtBox3D" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("12_5ejfk")
+health = NodePath("../Health")
+metadata/_custom_type_script = "uid://dyxvt8yarxaff"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox3D"]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.99503, 0)
+shape = SubResource("CapsuleShape3D_jd2rm")
+debug_color = Color(0.664094, 0.512117, 0.0336297, 0.42)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_s3wiy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+visible = false
+mesh = SubResource("CapsuleMesh_owwc5")
+skeleton = NodePath("../..")
+
+[node name="CameraController" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.127639, 1.5, 0)
+
+[node name="Recoil" type="Node3D" parent="CameraController" node_paths=PackedStringArray("weapon")]
+script = ExtResource("5_frrke")
+recoil_amount = Vector3(1, 0.5, 0)
+snap_amount = 8.0
+speed = 4.0
+weapon = NodePath("../Camera3D/WeaponRig/Weapon")
+
+[node name="Camera3D" type="Camera3D" parent="CameraController"]
+cull_mask = 1048573
+
+[node name="InteractRay" type="RayCast3D" parent="CameraController/Camera3D"]
+transform = Transform3D(0.999999, -0.00152687, -0.000331931, -0.000325209, 0.00438896, -0.99999, 0.00152831, 0.999989, 0.00438846, 0, 0, 0.00604226)
+collision_mask = 8
+
+[node name="WeaponRig" type="Node3D" parent="CameraController/Camera3D"]
+
+[node name="Weapon" parent="CameraController/Camera3D/WeaponRig" instance=ExtResource("4_c380i")]
+transform = Transform3D(0.0394778, 0.0362048, 0.295179, -0.070781, 0.290356, -0.0261467, -0.288845, -0.066203, 0.0467508, 0.968, -0.635, -0.793)
+WEAPON_TYPE = ExtResource("7_xisad")
+sway_speed = 0.5
+reset = true
+
+[node name="HitBox3D" type="Area3D" parent="CameraController/Camera3D/WeaponRig/Weapon"]
+transform = Transform3D(1, 1.49012e-08, 0, -2.98023e-08, 1, 0, 0, -1.11759e-08, 1, 0, 0, 0)
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("14_r7pn3")
+metadata/_custom_type_script = "uid://dl46g2gg100af"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraController/Camera3D/WeaponRig/Weapon/HitBox3D"]
+transform = Transform3D(1, -4.47035e-08, 4.47035e-08, 0, 1, -8.56817e-08, -2.98023e-08, 7.45058e-09, 1, -0.00205946, 2.86257, -0.014874)
+shape = SubResource("BoxShape3D_rgado")
+
+[node name="MuzzlePosition" type="Marker3D" parent="CameraController/Camera3D/WeaponRig/Weapon"]
+transform = Transform3D(1.72541, -0.565779, 2.79535, 1.37542, -2.69699, -1.39484, 2.49845, 1.87544, -1.16257, 0.133268, 0.648434, 0.179477)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2671a")
+}
+blend_times = [&"JumpEnd", &"JumpStart", 5.0, &"JumpEnd", &"Walking", 0.5]
+
+[node name="AnimationWeapon" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_5oivy")
+}
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("SphereShape3D_ysxvg")
+target_position = Vector3(0, 0.5, 0)
+debug_shape_custom_color = Color(0.0235294, 0.796078, 0.117647, 1)
+
+[node name="UserInterface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Reticle" type="CenterContainer" parent="UserInterface" node_paths=PackedStringArray("RETICLE_LINES", "PLAYER_CONTROLLER")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_aj33r")
+RETICLE_LINES = [NodePath("Top"), NodePath("Right"), NodePath("Bottom"), NodePath("Left")]
+PLAYER_CONTROLLER = NodePath("../..")
+RETICLE_DISTANCE = 6.0
+
+[node name="Top" type="Line2D" parent="UserInterface/Reticle"]
+points = PackedVector2Array(0, -5, 0, -15)
+width = 2.0
+
+[node name="Right" type="Line2D" parent="UserInterface/Reticle"]
+points = PackedVector2Array(5, 0, 15, 0)
+width = 2.0
+
+[node name="Bottom" type="Line2D" parent="UserInterface/Reticle"]
+points = PackedVector2Array(0, 5, 0, 15)
+width = 2.0
+
+[node name="Left" type="Line2D" parent="UserInterface/Reticle"]
+points = PackedVector2Array(-5, 0, -15, 0)
+width = 2.0
+
+[node name="DebugPanel" type="PanelContainer" parent="UserInterface"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 500.0
+offset_right = 210.0
+offset_bottom = 540.0
+theme = ExtResource("7_286w0")
+script = ExtResource("8_mvb8h")
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/DebugPanel"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/DebugPanel/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ProgressBarHealt" type="TextureProgressBar" parent="UserInterface" node_paths=PackedStringArray("health_node", "value_label", "damage_flash")]
+z_index = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -139.0
+offset_top = -111.0
+offset_right = -94.0
+offset_bottom = -76.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(3, 3)
+fill_mode = 3
+texture_under = ExtResource("17_2uvqg")
+texture_over = ExtResource("18_1s1yo")
+texture_progress = ExtResource("19_5ejfk")
+script = ExtResource("19_b8hi5")
+health_node = NodePath("../../Health")
+crack_frames = ExtResource("21_1s1yo")
+value_label = NodePath("../Label")
+damage_flash = NodePath("../ColorRect")
+
+[node name="AnalysisProgressBar" type="TextureProgressBar" parent="UserInterface"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 11.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+fill_mode = 8
+radial_initial_angle = 270.0
+texture_under = ExtResource("22_pnw6m")
+texture_progress = ExtResource("23_1so5t")
+script = ExtResource("22_q28gw")
+
+[node name="Timer" type="Timer" parent="UserInterface/AnalysisProgressBar"]
+
+[node name="Label" type="Label" parent="UserInterface"]
+z_index = 1
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 582.0
+offset_right = 1082.0
+offset_bottom = 608.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+text = "100"
+label_settings = SubResource("LabelSettings_1s1yo")
+
+[node name="InteractPrompt" type="Label" parent="UserInterface"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.0
+offset_top = -42.0
+offset_right = 61.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Interactuar[E]"
+label_settings = SubResource("LabelSettings_q28gw")
+script = ExtResource("23_jd2rm")
+
+[node name="ColorRect" type="ColorRect" parent="UserInterface"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -582.5
+offset_top = -332.5
+offset_right = 582.5
+offset_bottom = 332.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="PlayerStateMachine" type="Node" parent="." node_paths=PackedStringArray("CURRENT_STATE")]
+script = ExtResource("3_ig572")
+CURRENT_STATE = NodePath("IdlePlayerState")
+
+[node name="IdlePlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("4_307v1")
+
+[node name="WalkingPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("9_bou82")
+
+[node name="SprintingPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("10_x27kk")
+
+[node name="CrouchingPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("11_lyhrs")
+
+[node name="SlidingPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("12_ey64m")
+SPEED = null
+
+[node name="JumpingPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("13_ku8rg")
+
+[node name="FallingPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("14_w6s5e")
+
+[node name="ClimbingPlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("25_4p03r")
+
+[node name="WeaponViewport" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="WeaponViewport"]
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+script = ExtResource("17_k31bs")
+
+[node name="Camera3D" type="Camera3D" parent="WeaponViewport/SubViewport" node_paths=PackedStringArray("MAIN_CAMERA")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.402155, 0)
+cull_mask = 1048574
+script = ExtResource("18_tij1v")
+MAIN_CAMERA = NodePath("../../../CameraController/Camera3D/WeaponRig")
+
+[node name="ClimbDetector" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.494799, 0)
+collision_mask = 4
+
+[node name="EdgeDetector" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0120202, 2.00613, -0.00290489)
+target_position = Vector3(0, 1, 0)

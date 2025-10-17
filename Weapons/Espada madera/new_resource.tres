@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="Weapons" load_steps=3 format=3 uid="uid://cilm8sacq5acr"]
+
+[ext_resource type="ArrayMesh" uid="uid://bgfemmim4ww5h" path="res://Weapons/Espada madera/Espada Madera.res" id="1_1tfo3"]
+[ext_resource type="Script" uid="uid://diul5to34ovbf" path="res://Weapons/weapons.gd" id="1_ymqc7"]
+
+[resource]
+script = ExtResource("1_ymqc7")
+name = &"Espada De Madera"
+damage = 10
+position = Vector3(0.968, -0.635, -0.793)
+rotation = Vector3(5, 81, -13.7)
+scale = Vector3(0.3, 0.3, 0.3)
+sway_min = Vector2(-20, -20)
+sway_max = Vector2(20, 20)
+sway_speed_position = 0.07
+sway_speed_rotation = 0.12
+sway_amount_position = 0.15
+sway_amount_rotation = 1.0
+idle_sway_adjustment = 10.0
+idle_sway_rotation_strength = 300.0
+random_sway_amount = 5.0
+mesh = ExtResource("1_1tfo3")
+idle_animation = ""
+attack_animation = "Ataque mele"
+charge_animation = ""
+hold_animation = "Hold"
+release_animation = ""
+equip_animation = "Equip"
+hide_animation = "Hide"
+is_melee = true
+attack_cooldown = 0.8
+attack_active_frame = 0.2
+attack_recovery_frame = 0.4
+allow_movement_during_attack = false
+knockback_force = 2.0
+hitbox_size = Vector3(0.5, 0.5, 1)
+hitbox_offset = Vector3(0, 0, 1)
+movement_speed_multiplier = 1.0
+max_combo_hits = 3
+is_ranged = false
+projectile_speed = 30.0
+projectile_gravity = 9.8
+hold_strength_multiplier = 1.5
+max_charge_time = 1.5

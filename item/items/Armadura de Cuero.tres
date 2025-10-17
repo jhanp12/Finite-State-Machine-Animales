@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDataEquip" load_steps=4 format=3 uid="uid://b0twfpeh31oup"]
+
+[ext_resource type="Script" uid="uid://cw6xosl7f1sam" path="res://item/item_data_equip.gd" id="1_vrh4a"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_2frvs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0x3dn"]
+atlas = ExtResource("2_2frvs")
+region = Rect2(96, 48, 16, 16)
+
+[resource]
+script = ExtResource("1_vrh4a")
+defense = 1
+name = "Armadura de Cuero"
+description = "Armadura flexible y ligera hecha de cuero resistente."
+stackable = false
+texture = SubResource("AtlasTexture_0x3dn")

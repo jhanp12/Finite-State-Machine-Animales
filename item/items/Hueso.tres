@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://bpoa6vbis2opg"]
+
+[ext_resource type="Script" uid="uid://cj2bb0twy6uyp" path="res://item/item_data.gd" id="1_7r03t"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_668m2"]
+load_path = "res://.godot/imported/Items01.png-7e88463f066ea154816ed1ccaa6b9200.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r03t"]
+atlas = SubResource("CompressedTexture2D_668m2")
+region = Rect2(16, 64, 16, 16)
+
+[resource]
+script = ExtResource("1_7r03t")
+name = "Hueso"
+description = "Huesos de una critura."
+stackable = true
+texture = SubResource("AtlasTexture_7r03t")
+metadata/_custom_type_script = "uid://cj2bb0twy6uyp"

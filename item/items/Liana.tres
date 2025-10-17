@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://n16se8wvxsws"]
+
+[ext_resource type="Script" uid="uid://cj2bb0twy6uyp" path="res://item/item_data.gd" id="1_tmrtg"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_5ro62"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmkmt"]
+atlas = ExtResource("2_5ro62")
+region = Rect2(48, 80, 16, 16)
+
+[resource]
+script = ExtResource("1_tmrtg")
+name = "Liana"
+description = "Una liana larga y simple, ideal para fabricar herramientas simples."
+stackable = true
+texture = SubResource("AtlasTexture_lmkmt")

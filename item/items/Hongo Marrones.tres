@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDataConsumable" load_steps=4 format=3 uid="uid://cjpulu8uu5woj"]
+
+[ext_resource type="Script" uid="uid://b0b4kttro65ma" path="res://item/item_data_consumable.gd" id="1_obnnt"]
+[ext_resource type="Texture2D" uid="uid://da8hwannjkely" path="res://item/Items01.png" id="2_nbqge"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23mkm"]
+atlas = ExtResource("2_nbqge")
+region = Rect2(48, 16, 16, 16)
+
+[resource]
+script = ExtResource("1_obnnt")
+heal_value = 2
+name = "Hongos Marrones"
+description = "Hongos que pueden ser utilizados o consumidos"
+stackable = true
+texture = SubResource("AtlasTexture_23mkm")

@@ -1,0 +1,273 @@
+[gd_scene load_steps=41 format=3 uid="uid://cpvpy7wora1hf"]
+
+[ext_resource type="Script" uid="uid://5a2dtlgn6dl4" path="res://script/state_machine.gd" id="1_p7otu"]
+[ext_resource type="Script" uid="uid://dhv5em4mlk7db" path="res://assets/scenes/animal_test.gd" id="1_rlrnv"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="2_0hjqy"]
+[ext_resource type="Texture2D" uid="uid://bfo30vcusmm85" path="res://Sprites/Animales/Pasivos/Pollo/PolloRest.png" id="2_gbbys"]
+[ext_resource type="Script" uid="uid://b7yit2cbsmqs6" path="res://experimental/state_idle_ia.gd" id="2_if666"]
+[ext_resource type="Script" uid="uid://dvh5l8iybbeeu" path="res://inventory/inventory_data.gd" id="2_vjg7s"]
+[ext_resource type="Texture2D" uid="uid://dxn56whrmq1kb" path="res://Sprites/Animales/Pasivos/Pollo/PolloDead.png" id="3_vqbvw"]
+[ext_resource type="Script" uid="uid://b6k3gqvoeiihl" path="res://experimental/state_walk.gd" id="3_wthyt"]
+[ext_resource type="Script" uid="uid://c5f4l7s7u0wcl" path="res://inventory/slot_data.gd" id="3_y0o0b"]
+[ext_resource type="Resource" uid="uid://cmlyecumk3ohk" path="res://item/items/Pluma.tres" id="4_ea6os"]
+[ext_resource type="Script" uid="uid://bdcthvtjuw6w8" path="res://experimental/state_jump.gd" id="4_mtb1i"]
+[ext_resource type="Script" uid="uid://bcxaewo6re8ka" path="res://addons/extras_sprites/scripts/sprite_3D_billboard.gd" id="4_q277f"]
+[ext_resource type="Script" uid="uid://dyafp7t77uhdq" path="res://addons/extras_sprites/scripts/animatio_data.gd" id="5_6rrrv"]
+[ext_resource type="Texture2D" uid="uid://b3ss2o4rxfgrj" path="res://Sprites/Animales/Pasivos/Pollo/PolloIdle-Redox.png" id="5_pivv5"]
+[ext_resource type="Script" uid="uid://cmo5cqjgvs1rw" path="res://experimental/state_rest.gd" id="6_2c431"]
+[ext_resource type="Texture2D" uid="uid://cxmu5gleo6t0v" path="res://Sprites/Animales/Pasivos/Pollo/PolloWalk-Redox.png" id="6_lpkam"]
+[ext_resource type="Script" uid="uid://r68fwo7orajr" path="res://experimental/state_explore.gd" id="7_4cy70"]
+[ext_resource type="Texture2D" uid="uid://cxmsve2ojw7u6" path="res://Sprites/Animales/Pasivos/Pollo/PolloEat.png" id="8_mal2y"]
+[ext_resource type="Texture2D" uid="uid://bd2tot08jmgc0" path="res://Sprites/Animales/Pasivos/Pollo/PolloFlee.png" id="9_vqbvw"]
+[ext_resource type="Texture2D" uid="uid://drykw43qmt58i" path="res://Sprites/Animales/Pasivos/Pollo/PolloExplorar.png" id="10_qb14y"]
+[ext_resource type="Script" uid="uid://17hpvu1hp2n5" path="res://experimental/state_eat.gd" id="13_1bcn3"]
+[ext_resource type="Script" uid="uid://dyxvt8yarxaff" path="res://addons/health_hitbox_hurtbox/3d/hurt_box_3d/hurt_box_3d.gd" id="15_7lo5l"]
+[ext_resource type="Script" uid="uid://flstecwkhrmg" path="res://experimental/state_flee.gd" id="15_gpkjd"]
+[ext_resource type="Script" uid="uid://dvyksnefitahc" path="res://experimental/StateDeath.gd" id="16_gpkjd"]
+[ext_resource type="PackedScene" uid="uid://c7fkxanrckjyf" path="res://Interactable/lootable_corpse.tscn" id="24_y0o0b"]
+
+[sub_resource type="Resource" id="Resource_b6var"]
+script = ExtResource("3_y0o0b")
+item_data = ExtResource("4_ea6os")
+quantity = 10
+metadata/_custom_type_script = "uid://c5f4l7s7u0wcl"
+
+[sub_resource type="Resource" id="Resource_bsilx"]
+script = ExtResource("2_vjg7s")
+slot_datas = Array[ExtResource("3_y0o0b")]([SubResource("Resource_b6var"), null, null, null, null])
+metadata/_custom_type_script = "uid://dvh5l8iybbeeu"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_oc44n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skg5w"]
+albedo_color = Color(0, 0.346667, 0.4, 1)
+
+[sub_resource type="Shader" id="Shader_y0o0b"]
+code = "shader_type spatial;
+render_mode diffuse_lambert_wrap,cull_disabled;
+
+uniform float rows:hint_range(1.0, 100.0, 1) = 1;
+uniform float columns:hint_range(1.0, 100.0, 1) = 1;
+uniform float frame:hint_range(0.0, 100.0, 1) = 0;
+uniform bool invert_rows_columns = false;
+uniform sampler2D sprite:filter_nearest_mipmap;
+uniform int mode:hint_range(0, 1, 1) = 1;
+varying vec3 look_dir;
+
+
+float billboard_mode_a(vec3 CAMERA_POSITION,vec3 NODE_POSITION, mat4 MODEL_MAT,float directions){
+	vec3 direction_to_camera = normalize(CAMERA_POSITION-NODE_POSITION);
+	float angle_to_camera = atan(direction_to_camera.x,direction_to_camera.z);
+	vec4 model_direction = MODEL_MAT*vec4(1.0,0.0,0.0,0.0);
+	float y_angle = atan(model_direction.x,model_direction.z)-PI/2.0;
+	float final_angle = angle_to_camera-y_angle;
+	float int_y_angle = round((final_angle / TAU) * float(directions)) / float(directions);
+	return int_y_angle;
+}
+float billboard_mobe_b(vec3 CAMERA_POSITION,mat4 MODEL_MAT,mat4 VIEW_MAT,float directions,int ret){
+	
+    vec3 ray_origin = CAMERA_POSITION;
+      
+    vec3 object_origin = (MODEL_MAT * vec4(0.0,0.0,0.0,1.0)).xyz;
+    vec3 cam_dir = object_origin - ray_origin;
+    cam_dir = normalize((VIEW_MAT * vec4(cam_dir, 0.0)).xyz);
+
+    float angle = 180.0 - degrees(acos(dot(normalize(cam_dir.xz), normalize(look_dir.xz))));
+    float _direction = round(angle/180.0 * directions);
+
+    float flip = sign((look_dir.x * cam_dir.z) - (look_dir.z * cam_dir.x));
+	
+    flip = mix(flip, 1.0, max(step(_direction, 0.0), step(directions, _direction)));
+	float retu = ret == 0 ? _direction : flip;
+	return retu ;
+}
+void vertex() {
+		 MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(normalize(cross(vec3(0.0, 1.0, 0.0), INV_VIEW_MATRIX[2].xyz)), 0.0), vec4(0.0, 1.0, 0.0, 0.0), vec4(normalize(cross(INV_VIEW_MATRIX[0].xyz, vec3(0.0, 1.0, 0.0))), 0.0), MODEL_MATRIX[3]);
+		look_dir = MODELVIEW_NORMAL_MATRIX * NORMAL;
+		MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
+	switch (mode){
+		case 0:
+			float y = invert_rows_columns == true ? billboard_mode_a(CAMERA_POSITION_WORLD,NODE_POSITION_WORLD,MODEL_MATRIX,rows) : billboard_mode_a(CAMERA_POSITION_WORLD,NODE_POSITION_WORLD,MODEL_MATRIX,columns);
+			float x = invert_rows_columns == true ? frame/columns:frame/rows;
+			UV /= vec2(rows,columns);
+			UV += invert_rows_columns == true ?vec2(y,x):vec2(x,y);
+			break;	
+		case 1:
+			float x = invert_rows_columns == true ? frame/columns:frame/rows;
+			float y = billboard_mobe_b(CAMERA_POSITION_WORLD,MODEL_MATRIX,VIEW_MATRIX,rows,0);
+			float f = billboard_mobe_b(CAMERA_POSITION_WORLD,MODEL_MATRIX,VIEW_MATRIX,rows,1);
+			if (invert_rows_columns){
+				y = billboard_mobe_b(CAMERA_POSITION_WORLD,MODEL_MATRIX,VIEW_MATRIX,columns,0);
+				f = billboard_mobe_b(CAMERA_POSITION_WORLD,MODEL_MATRIX,VIEW_MATRIX,columns,1);
+			}
+			UV.y += invert_rows_columns == true ? x:y;
+			UV /=vec2(rows,columns);
+			UV.x +=  invert_rows_columns == true ? y : x;
+			UV *= invert_rows_columns == true ? vec2(1.0,f):vec2(f,1.0);
+			break;
+	};
+}	
+
+void fragment() {
+	vec4 sprite_texture;
+	sprite_texture = texture(sprite,UV);
+	ALBEDO = sprite_texture.rgb;
+	ALPHA = sprite_texture.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ea6os"]
+render_priority = 0
+shader = SubResource("Shader_y0o0b")
+shader_parameter/rows = 5.0
+shader_parameter/columns = 8.0
+shader_parameter/frame = 0.0
+shader_parameter/invert_rows_columns = false
+shader_parameter/sprite = ExtResource("3_vqbvw")
+shader_parameter/mode = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ta27n"]
+material = SubResource("ShaderMaterial_ea6os")
+size = Vector2(0.54, 0.48)
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_ugq0k"]
+script = ExtResource("5_6rrrv")
+name = "idle"
+sprite = ExtResource("5_pivv5")
+rows = 1.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_igiuj"]
+script = ExtResource("5_6rrrv")
+name = "walk"
+sprite = ExtResource("6_lpkam")
+rows = 8.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_5lvqv"]
+script = ExtResource("5_6rrrv")
+name = "rest"
+sprite = ExtResource("2_gbbys")
+rows = 6.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_beuwm"]
+script = ExtResource("5_6rrrv")
+name = "eating"
+sprite = ExtResource("8_mal2y")
+rows = 8.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_8smjl"]
+script = ExtResource("5_6rrrv")
+name = "flee"
+sprite = ExtResource("9_vqbvw")
+rows = 8.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_kalyw"]
+script = ExtResource("5_6rrrv")
+name = "explore"
+sprite = ExtResource("10_qb14y")
+rows = 8.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="Resource" id="Resource_wityo"]
+script = ExtResource("5_6rrrv")
+name = "death"
+sprite = ExtResource("3_vqbvw")
+rows = 5.0
+columns = 8.0
+invert_rows_columns = false
+mode = 0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_14aks"]
+
+[node name="Pollo" type="CharacterBody3D"]
+script = ExtResource("1_rlrnv")
+inventory_data = SubResource("Resource_bsilx")
+loot_drop_chance = 0.1
+sprite_node_path = NodePath("CollisionShape3D/Sprite3DBillBoard")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("entity")]
+script = ExtResource("2_0hjqy")
+entity = NodePath("..")
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_oc44n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+material_override = SubResource("StandardMaterial3D_skg5w")
+skeleton = NodePath("../..")
+
+[node name="Sprite3DBillBoard" type="MeshInstance3D" parent="CollisionShape3D"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.0427902, 0)
+mesh = SubResource("PlaneMesh_ta27n")
+script = ExtResource("4_q277f")
+animations_array = Array[ExtResource("5_6rrrv")]([SubResource("Resource_ugq0k"), SubResource("Resource_igiuj"), SubResource("Resource_5lvqv"), SubResource("Resource_beuwm"), SubResource("Resource_8smjl"), SubResource("Resource_kalyw"), SubResource("Resource_wityo")])
+animation = 6
+frame = 0.0
+sprite_scale = 0.03
+
+[node name="Detector" type="RayCast3D" parent="CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("CURRENT_STATE")]
+script = ExtResource("1_p7otu")
+CURRENT_STATE = NodePath("StateIdleIa")
+
+[node name="StateIdleIa" type="Node" parent="StateMachine"]
+script = ExtResource("2_if666")
+
+[node name="StateWalk" type="Node" parent="StateMachine"]
+script = ExtResource("3_wthyt")
+
+[node name="StateJump" type="Node" parent="StateMachine"]
+script = ExtResource("4_mtb1i")
+
+[node name="StateRest" type="Node" parent="StateMachine"]
+script = ExtResource("6_2c431")
+
+[node name="StateExplore" type="Node" parent="StateMachine"]
+script = ExtResource("7_4cy70")
+
+[node name="StateEat" type="Node" parent="StateMachine"]
+script = ExtResource("13_1bcn3")
+
+[node name="StateFlee" type="Node" parent="StateMachine"]
+script = ExtResource("15_gpkjd")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="StateDeath" type="Node" parent="StateMachine"]
+script = ExtResource("16_gpkjd")
+loot_container_scene = ExtResource("24_y0o0b")
+metadata/_custom_type_script = "uid://gbygrb1b27t4"
+
+[node name="HurtBox3D" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("15_7lo5l")
+health = NodePath("../Health")
+metadata/_custom_type_script = "uid://dyxvt8yarxaff"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_14aks")
+debug_color = Color(0.960356, 0.153795, 0.247695, 0.42)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
